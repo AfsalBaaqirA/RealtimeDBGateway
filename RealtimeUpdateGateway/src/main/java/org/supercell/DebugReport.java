@@ -11,6 +11,7 @@ public final class DebugReport {
     private long ignoredOutdated;
     private long ignoredDuplicate;
     private long elapsedNanos;
+    private long corruptedRecords;
 
     public void recordProcessed() {
         records++;
@@ -35,6 +36,12 @@ public final class DebugReport {
         decisions.add(String.format("IGNORE no-friends user=%s timestamp=%d", user, timestamp));
     }
 
+    public void recordCorrupted(long lineNumber, Exception exception) {
+        corruptedRecords++;
+        decisions.add(String.format("SKIP corrupted line=%,d reason=%s",
+                lineNumber, exception.getMessage()));
+    }
+
     public void setElapsed(long elapsedNanos) {
         this.elapsedNanos = elapsedNanos;
     }
@@ -57,6 +64,7 @@ public final class DebugReport {
         System.out.printf("Broadcasts emitted: %,d%n", broadcasts);
         System.out.printf("Outdated updates ignored: %,d%n", ignoredOutdated);
         System.out.printf("Duplicate values ignored: %,d%n", ignoredDuplicate);
+        System.out.printf("Corrupted records skipped: %,d%n", corruptedRecords);
         System.out.printf("Runtime: %.3f seconds%n", seconds);
         System.out.printf("Throughput: %,.0f records/second%n", throughput);
         System.out.printf("Input throughput: %.1f MB/second%n", mbps);

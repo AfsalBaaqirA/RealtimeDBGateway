@@ -38,11 +38,24 @@ public final class OptimizedProcessor implements AutoCloseable {
     public void processFile(Path inputPath) throws IOException {
         try (BufferedReader reader = Files.newBufferedReader(inputPath, StandardCharsets.UTF_8)) {
             String line;
+            long lineNumber = 0;
             while ((line = reader.readLine()) != null) {
-                if (!line.isBlank()) {
+                lineNumber++;
+                if (line.isBlank()) {
+                    continue;
+                }
+
+                try {
                     processLine(line);
                     if (debugReport != null) {
                         debugReport.recordProcessed();
+                    }
+                } catch (Exception exception) {
+                    if (debugReport != null) {
+                        debugReport.recordCorrupted(lineNumber, exception);
+                    } else {
+                        System.err.printf("Skipping corrupted record at line %,d: %s%n",
+                                lineNumber, exception.getMessage());
                     }
                 }
             }
