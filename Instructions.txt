@@ -1,8 +1,18 @@
 Programming Language: Java
 
 Solution1:
-	My solution is a maven project and includes "com.googlecode.json-simple" dependency.
-The program gets input file path from command line argument.
+  Maven project using json-simple for sequential JSON-line processing.
 
 Solution2:
-	I assumed that if reading file(IO) and processing data be executed on two parallel threads will reduce time for waiting IO operations. I used Producer-Consumer approach for this problem. 
+  Producer-consumer implementation that separates file reading from processing.
+
+Solution3:
+  Optimized million-record implementation.
+  - Streaming Jackson JSON parser (does not load the full file)
+  - Compact HashMap-based friendships and per-user state
+  - Per-key latest timestamp/value tracking
+  - Batched JSON emission through BufferedWriter
+  - Synthetic record generator and JUnit integration tests
+  Run: mvn package
+  Benchmark: java -jar target/optimized-solution-1.0-SNAPSHOT.jar --benchmark 1000000
+  Process file: java -jar target/optimized-solution-1.0-SNAPSHOT.jar input.jsonl output.jsonl

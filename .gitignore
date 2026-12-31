@@ -1,0 +1,18 @@
+# Maven build output
+Solution3/target/
+
+# Synthetic benchmark files
+Solution3/*.jsonl
+
+# Java
+*.class
+*.log
+
+# IDE
+.idea/
+*.iml
+.vscode/
+
+# OS
+.DS_Store
+Thumbs.db
