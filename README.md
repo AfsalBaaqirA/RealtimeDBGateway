@@ -110,7 +110,6 @@ Valid records before and after the corrupted record continue to affect state nor
 ## Build
 
 ```bash
-cd RealtimeUpdateGateway
 mvn clean package
 ```
 
