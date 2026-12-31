@@ -1,12 +1,6 @@
 Programming Language: Java
 
-Solution1:
-  Maven project using json-simple for sequential JSON-line processing.
-
-Solution2:
-  Producer-consumer implementation that separates file reading from processing.
-
-Solution3:
+RealtimeUpdateGateway:
   Optimized million-record implementation.
   - Streaming Jackson JSON parser (does not load the full file)
   - Compact HashMap-based friendships and per-user state

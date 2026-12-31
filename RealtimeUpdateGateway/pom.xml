@@ -5,7 +5,7 @@
     <modelVersion>4.0.0</modelVersion>
 
     <groupId>org.supercell</groupId>
-    <artifactId>optimized-solution</artifactId>
+    <artifactId>realtime-update-gateway</artifactId>
     <version>1.0-SNAPSHOT</version>
 
     <properties>
